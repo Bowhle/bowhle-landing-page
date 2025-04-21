@@ -1,16 +1,36 @@
-## Hi there 👋
+---------------------------------------------------------------------------
+BOWNHLE FULL STACK PROJECT
+---------------------------------------------------------------------------
 
-<!--
-**Bowhle/bowhle** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+This project is divided into 2 sections which are Front End and Back End
 
-Here are some ideas to get you started:
+---------------------------------------------------------------------------
+AUTHORS: Samantha & Frank D 
+---------------------------------------------------------------------------
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+The Front End will be handled by Samantha here are the listed tasks that she handled 
+
+---------------------------------------------------------------------------
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+
+---------------------------------------------------------------------------
+
+The Back End will be done by Frank D here are the listed tasks that he handled 
+
+-----------------------------------------------------------------------------
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+
+------------------------------------------------------------------------------
+
