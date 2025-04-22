@@ -31,6 +31,8 @@ The Back End will be done by Frank D here are the listed tasks that he handled
 5.Node mailer(framework) for the emails
 6.Client testimonials
 7.Create the back end portal for employess that updates on the tracker 
+8.Add feedback system that will be passed for testimonial if clinet agrees 
+9.create a chat bot for FAQ questions that can be escallated to live chat in real time 
 
 ------------------------------------------------------------------------------
 
