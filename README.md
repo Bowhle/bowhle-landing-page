@@ -30,7 +30,7 @@ The Back End will be done by Frank D here are the listed tasks that he handled
 4.API end points with Express.js 
 5.Node mailer(framework) for the emails
 6.Client testimonials
-7.
+7.Create the back end portal for employess that updates on the tracker 
 
 ------------------------------------------------------------------------------
 
