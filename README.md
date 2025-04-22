@@ -12,7 +12,7 @@ The Front End will be handled by Samantha here are the listed tasks that she han
 
 ---------------------------------------------------------------------------
 1. Services ( Brand Identity, Print Design, Digital Art & Design, Social Media, Email Newsleter Design )
-2. Portfolio Page ( Storyboard, Grid Layout, Showcase a brand story through services rendered )
+2. Portfolio Page ( Storyboard, Grid Layout,in a snap, Showcase a brand story through services rendered )
 3. 
 4. 
 5. 
