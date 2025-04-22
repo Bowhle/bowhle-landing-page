@@ -24,12 +24,12 @@ The Front End will be handled by Samantha here are the listed tasks that she han
 The Back End will be done by Frank D here are the listed tasks that he handled 
 
 -----------------------------------------------------------------------------
-1.
-2.
-3.
-4.
-5.
-6.
+1.Database Mongo DB ( 
+2.Email enquiry intergration 
+3.Node.js (Contact form , and tracker ) 
+4.API end points with Express.js 
+5.Node mailer(framework) for the emails
+6.Client testimonials
 7.
 
 ------------------------------------------------------------------------------
