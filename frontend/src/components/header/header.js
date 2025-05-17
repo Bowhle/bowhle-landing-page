@@ -10,12 +10,14 @@ function Header() {
   };
 
   return (
+    /* Header */
     <header className="sticky-header">
       <nav className="navbar">
         <div className="logo">
           <img src={logoImage} alt="Bowhle Logo" />
         </div>
         <button className="hamburger-button" onClick={toggleMenu}>
+          {/* Hamburger Menu strokes */}
           <svg viewBox="0 0 100 100">
             <path fill="none" stroke="#fff" strokeWidth="10" d="M 20 20 C 24 20 36 20 50 20 C 64 20 76 20 80 20">
               <animate attributeName="d" values="M 20 20 C 24 20 36 20 50 20 C 64 20 76 20 80 20; M 20 20 C 37 37 37 37 50 50 C 63 37 63 37 80 20" dur=".5s" begin="menuBtn.click" repeatCount="0" fill="freeze" />
