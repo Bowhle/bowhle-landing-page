@@ -359,7 +359,7 @@
     // Random floating particles background
     function createParticles() {
       const particlesContainer = document.getElementById('particles');
-      const numberOfParticles = 100;
+      const numberOfParticles = 1000;
       
       for (let i = 0; i < numberOfParticles; i++) {
         const particle = document.createElement('div');
@@ -369,8 +369,8 @@
         const posX = Math.random() * 100;
         const posY = Math.random() * 100;
         const opacity = Math.random() * 0.5 + 0.3;
-        const animationDuration = Math.random() * 20 + 10;
-        const animationDelay = Math.random() * 5;
+        const animationDuration = Math.random() * 8 + 2;
+        const animationDelay = Math.random() * 0.5;
         
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
@@ -392,13 +392,13 @@
     const styleSheet = document.createElement('style');
     styleSheet.textContent = `
       @keyframes moveParticle {
-        0% { transform: translate(0, 0); }
+        0% { transform: translate(80, 80); }
         100% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px); }
       }
       
       @keyframes fadeInOut {
-        0% { opacity: 0.2; }
-        100% { opacity: 0.8; }
+        0% { opacity: 5; }
+        100% { opacity: 50; }
       }
     `;
     document.head.appendChild(styleSheet);
