@@ -1,3 +1,15 @@
+:root {
+  /* global variables are are a great start */
+  --main-font: montserrat;
+  --main-text-color: #323030;
+  --button-background-color: #f0f0f0;
+  --button-text-color: #323030;
+  --button-hover-background-color: #706e6e;
+  --button-hover-text-color: #ffffff;
+  --button-border-radius: 50px;
+  --button-padding: 5px 20px;
+}
+
 .App {
   text-align: center;
 }
@@ -34,6 +46,31 @@
   bottom: 50%;
   transform: translate(5%, 20px);
   z-index: 1; /* layer hierachy */
+}
+
+.button {
+  display: inline-block;
+  padding: 15px 30px;
+  text-decoration: none;
+  border-radius: var(--main-border-radius);
+  background-color: var(--button-background-color);
+  color: var(--button-text-color);
+  font-size: 20px;
+  font-weight: light;
+  cursor: pointer;
+  border: none;
+}
+
+.button.light {
+  background-color: var(--button-background-color);
+  color: var(--button-text-color);
+  text-decoration: none;
+  border-radius: var(--button-border-radius);
+}
+
+.button.light:hover {
+  background-color: var(--button-hover-background-color);
+  color: var(--button-hover-text-color);
 }
 
 .App-link {
