@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+:root {
+    --main-font: 'Montserrat', sans-serif;
+    --section-padding: 80px 0;
+}
+
+.portfolioCards {
+    padding: var(--section-padding);
+    background-color: #f0f0f0;
+    font-family: var(--main-font);
+}
+
+.portfolio-blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.portfolio-block {
+    height: 250px;
+    background-color: #ccc;
+    border-radius: 10px;
+}

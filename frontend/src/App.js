@@ -1,7 +1,17 @@
 import React from 'react';
 import './App.css';
 import Header from './components/header/header';
+import HomeIntro from './components/homepage/homeIntro';
+import PortfolioCards from './components/homepage/portfolioCards';
 
+/**
+ * The main App component.
+ * @returns {React.ReactElement} The JSX element to render.
+ * This component renders the main hero section of the page,
+ * which includes a background video, a header, a section with a heading
+ * and a call-to-action button, a home intro section, and a section
+ * with a list of portfolio cards.
+ */
 function App() {
   return (
     <div className="hero-container">
@@ -17,6 +27,8 @@ function App() {
         <h1>BREWING SOMETHING BEAUTIFUL</h1>
         <a href="#" className="button light">EXPLORE MY WORK</a>
       </section>
+      <HomeIntro />
+      <PortfolioCards />
     </div>
   );
 }

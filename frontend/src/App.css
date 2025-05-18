@@ -1,5 +1,5 @@
 :root {
-  /* global variables are are a great start */
+  /* global variables are a great start */
   --main-font: montserrat;
   --main-text-color: #323030;
   --button-background-color: #f0f0f0;
@@ -45,7 +45,7 @@
   top: 50%;
   bottom: 50%;
   transform: translate(5%, 20px);
-  z-index: 1; /* layer hierachy */
+  z-index: 1;
 }
 
 .button {
