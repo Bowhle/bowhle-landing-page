@@ -3,7 +3,9 @@ import './App.css';
 import Header from './components/header/header';
 import HomeIntro from './components/homepage/HomeIntro';
 import PortfolioCards from './components/homepage/PortfolioCards';
-import Brands from './components/homepage/brands/Brands';
+import Brands from './components/homepage/Brands/Brands';
+import Testimonials from './components/homepage/Testimonials/Testimonials';
+import Footer from './components/Footer/Footer';
 
 /**
  * The main App component.
@@ -31,6 +33,8 @@ function App() {
       <HomeIntro />
       <PortfolioCards />
       <Brands />
+      <Testimonials />
+      <Footer />
     </div>
   );
 }
