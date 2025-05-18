@@ -111,7 +111,7 @@
 
   .nav-links.open {
     display: flex;
-    transform: translateX(0); /* Slide in when open */
+    transform: translateX(-35%); /* Slide in when open */
   }
 
   .nav-links li {

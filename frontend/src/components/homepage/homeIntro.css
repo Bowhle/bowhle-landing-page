@@ -10,11 +10,14 @@
     padding: var(--section-padding);
     text-align: center;
     font-family: var(--main-font);
+    margin-top: 80vh;
 }
 
 .intro-content {
-    max-width: 800px;
+    max-width: 80%;
     margin: 0 auto;
+    line-height: 1.7;
+    font-family: var(--main-font);
 }
 
 .intro h2 {

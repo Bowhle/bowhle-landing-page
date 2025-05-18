@@ -1,5 +1,5 @@
 import React from 'react';
-import './homeIntro.css';
+import './HomeIntro.css';
 
 function HomeIntro() {
   return (

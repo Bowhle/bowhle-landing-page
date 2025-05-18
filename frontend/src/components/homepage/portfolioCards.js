@@ -1,7 +1,7 @@
 import React from 'react';
-import './portfolioCards.css';
+import './PortfolioCards.css';
 
-function portfolioCards() {
+function PortfolioCards() {
   return (
     <section className="portfolioCards">
       <div className="portfolio-blocks">
@@ -16,4 +16,4 @@ function portfolioCards() {
   );
 }
 
-export default portfolioCards;
+export default PortfolioCards;

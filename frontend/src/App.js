@@ -1,8 +1,9 @@
 import React from 'react';
 import './App.css';
 import Header from './components/header/header';
-import HomeIntro from './components/homepage/homeIntro';
-import PortfolioCards from './components/homepage/portfolioCards';
+import HomeIntro from './components/homepage/HomeIntro';
+import PortfolioCards from './components/homepage/PortfolioCards';
+import Brands from './components/homepage/brands/Brands';
 
 /**
  * The main App component.
@@ -22,13 +23,14 @@ function App() {
         />
         Your browser does not support the video tag.
       </video>
-      <Header />
       <section className="content">
         <h1>BREWING SOMETHING BEAUTIFUL</h1>
         <a href="#" className="button light">EXPLORE MY WORK</a>
       </section>
+      <Header />
       <HomeIntro />
       <PortfolioCards />
+      <Brands />
     </div>
   );
 }
