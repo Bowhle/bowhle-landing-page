@@ -15,9 +15,11 @@
 }
 
 .brands-intro {
-  max-width: 800px;
-  margin: 0 auto;
-  margin-bottom: 40px;
+  max-width: 80%;
+  text-align: center;
+  margin: 10vh auto;
+  line-height: 1.7;
+  font-family: var(--main-font);
 }
 
 .brands-intro h2 {
@@ -40,7 +42,7 @@
   justify-content: center;
   grid-template-rows: repeat(2, auto);
   gap: 10px;
-  max-width: 20px; /* PS Optional: Max width for the grid */
+  max-width: 20px;
   margin: 0 auto;
 }
 
@@ -62,7 +64,7 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  max-width: 1200px;
+  max-width: 80px;
 }
 
 .brands-grid img {
@@ -74,12 +76,18 @@
 /* Adjust the layout on different screen sizes */
 @media (max-width: 1024px) {
   .brands-grid {
-    grid-template-columns: repeat(3, 1fr); /* Adjusts to 3 columns on medium screens */
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 }
 
 @media (max-width: 768px) {
   .brands-grid {
-    grid-template-columns: repeat(2, 1fr); /* Adjusts to 2 columns on tablets */
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .brands-grid {
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
   }
 }
