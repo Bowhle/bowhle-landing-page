@@ -54,7 +54,7 @@
   position: absolute;
   top: 50%;
   bottom: 50%;
-  transform: translate(-5%, 190%);
+  transform: translate(-2%, 190%);
   position: relative;
   z-index: 1;
 }
