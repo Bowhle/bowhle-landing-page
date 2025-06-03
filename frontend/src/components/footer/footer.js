@@ -6,16 +6,13 @@ import {
     Instagram,
     Mail,
     Phone,
-    // FileText,  // Not used in your code
-    // ShieldCheck, // Not used in your code
-    // Rss,        // Not used in your code
 } from 'lucide-react';
 
 const Footer = () => {
     return (
         <footer className="footer">
             {/* Background Lighting */}
-            <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div className="background-lighting" aria-hidden="true">
                 <div id="wrap" className="h-full">
                     <div className="lighting-container">
                         <section id="one" className="h-full"></section>
