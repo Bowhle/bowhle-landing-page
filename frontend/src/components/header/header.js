@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+
 import './header.css';
 import logoImage from '../../Bowhle-WHITE.png';
 
@@ -44,11 +46,11 @@ function Header() {
           </svg>
         </button>
         <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
-          <li><a href="#home" style={{ '--i': 0 }}>Home</a></li>
-          <li><a href="#about" style={{ '--i': 1 }}>About</a></li>
-          <li><a href="#services" style={{ '--i': 2 }}>Services</a></li>
-          <li><a href="#portfolio" style={{ '--i': 3 }}>Portfolio</a></li>
-          <li><a href="#contact" style={{ '--i': 4 }}>Let's Connect</a></li>
+          <li><Link to="/home" style={{ '--i': 0 }}>Home</Link></li>
+          <li><Link to="/about" style={{ '--i': 1 }}>About</Link></li>
+          <li><Link to="/services" style={{ '--i': 2 }}>Services</Link></li>
+          <li><Link to="/portfolio" style={{ '--i': 3 }}>Portfolio</Link></li>
+          <li><Link to="/contact" style={{ '--i': 4 }}>Let's Connect</Link></li>
         </ul>
       </nav>
     </header>
