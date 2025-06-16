@@ -1,7 +1,21 @@
 /* Container for the entire about section */
 .about-container {
   padding: 60px 20px;
-  background-color: #f9f9f9;
+}
+
+/* About Image banner styling */
+.about-banner {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 80px;
+  margin-bottom: 40px;
+}
+
+.about-banner img {
+  width: 100%;
+  height: auto;
+  display: block; /* PS! Ensures no extra space below the image */
+  object-fit: cover; /* PS! Ensures the image covers the area without distortion */
 }
 
 /* Flexbox container for the content */
