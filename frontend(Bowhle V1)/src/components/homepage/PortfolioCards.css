@@ -2,8 +2,8 @@
 
 :root {
   --main-font: 'Montserrat', sans-serif;
-  --section-padding: 80px 0;
-  --block-margin: 10px; /* Added margin variable for consistency */
+  --section-padding: 50px 0;
+  --block-margin: 10px; 
 }
 
 .portfolioCards {

@@ -9,7 +9,7 @@ This folder contains the frontend codebase for the Bowhle project.
 - **HTML5**
 - **CSS3**
 - **JavaScript (ES6+)**
-- **React.js** *(will be used to build the app interface)*
+- **React.js**
 
 ---
 

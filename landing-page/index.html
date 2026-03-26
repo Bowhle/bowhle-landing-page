@@ -4,16 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bowhle - Coming Soon</title>
+
+  <!-- My favicon — swap bowhle-icon.png when I finalise the logo -->
   <link rel="icon" href="favicon.ico" type="images/bowhle-icon.png">
+
+  <!-- Font Awesome for my social icons — using my personal kit -->
   <script src="https://kit.fontawesome.com/56d864c71a.js" crossorigin="anonymous"></script>
+
   <style>
+
+    /* ============================================================
+       GLOBAL RESET & BASE
+       Keep everything consistent across browsers
+    ============================================================ */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       font-family: 'montserrat', raleway, sans-serif;
     }
-    
+
+    /* ============================================================
+       BODY — full-screen gradient background
+       The canvas starfield sits on top of this gradient
+    ============================================================ */
     body {
       background: linear-gradient(90deg, #29d8d8, #020423);
       color: #eaeaea;
@@ -23,7 +37,27 @@
       min-height: 100vh;
       overflow: hidden;
     }
-    
+
+    /* ============================================================
+       SPACE CANVAS
+       This is my animated starfield — sits fixed behind everything.
+       z-index: 0 keeps it behind the banner card.
+       pointer-events: none so it never blocks clicks.
+    ============================================================ */
+    #spaceCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       MAIN CONTAINER
+       Centred wrapper that holds my banner card
+    ============================================================ */
     .container {
       text-align: center;
       position: relative;
@@ -31,7 +65,12 @@
       width: 90%;
       max-width: 800px;
     }
-    
+
+    /* ============================================================
+       BANNER CARD
+       The frosted glass panel — my main content area.
+       The mousemove parallax tilt is handled in JS below.
+    ============================================================ */
     .banner {
       background: #0b0b2bb3;
       border: 2px solid #61d4f4;
@@ -42,12 +81,17 @@
       transform: perspective(1000px) rotateX(5deg);
       transition: all 0.3s ease;
     }
-    
+
     .banner:hover {
       transform: perspective(1000px) rotateX(0deg);
       box-shadow: 0 0 30px #e6f14ccc;
     }
-    
+
+    /* ============================================================
+       HEADING
+       The main "Brewing Something Beautiful..." title.
+       The ::after pseudo-element draws the glowing underline.
+    ============================================================ */
     h1 {
       font-size: 40px;
       font-weight: 500;
@@ -58,7 +102,7 @@
       position: relative;
       display: inline-block;
     }
-    
+
     h1::after {
       content: "";
       position: absolute;
@@ -68,7 +112,11 @@
       height: 3px;
       background: linear-gradient(90deg, transparent, #3498db, transparent);
     }
-    
+
+    /* ============================================================
+       SUBTITLE
+       The short description paragraph below the heading
+    ============================================================ */
     .subtitle {
       font-size: 16px;
       font-weight: 200;
@@ -77,14 +125,19 @@
       color: #ffffff;
       text-transform: initial;
     }
-    
+
+    /* ============================================================
+       COUNTDOWN TIMER
+       Four boxes — Days / Hours / Minutes / Seconds.
+       JS updates the numbers every second.
+    ============================================================ */
     .countdown {
       display: flex;
       justify-content: center;
       margin: 2rem 0;
       gap: 1rem;
     }
-    
+
     .countdown-item {
       display: flex;
       flex-direction: column;
@@ -95,20 +148,25 @@
       border-radius: 5px;
       border: 1px solid #3498db;
     }
-    
+
     .countdown-number {
       font-size: 2rem;
       font-weight: bold;
       color: #091924;
     }
-    
+
     .countdown-label {
       font-size: 0.8rem;
       font-weight: 200;
       color: #0d325b;
       text-transform: uppercase;
     }
-    
+
+    /* ============================================================
+       EMAIL SIGN-UP FORM
+       Collects emails from people who want to know when I launch.
+       No backend yet — I'll wire this up before go-live.
+    ============================================================ */
     .form {
       margin-top: 2rem;
     }
@@ -117,14 +175,14 @@
       margin-bottom: 15px;
       font-weight: 300;
     }
-    
+
     .input-group {
       display: flex;
       justify-content: center;
       margin-bottom: 1rem;
       font-weight: 200;
     }
-    
+
     input {
       padding: 0.8rem 1rem;
       border: none;
@@ -137,12 +195,12 @@
       outline: none;
       transition: all 0.3s ease;
     }
-    
+
     input:focus {
       box-shadow: 0 0 10px #3498db;
       border-color: #5dade2;
     }
-    
+
     button {
       padding: 0.8rem 1.5rem;
       background: #29DBD8;
@@ -155,73 +213,66 @@
       font-size: small;
       transition: all 0.3s ease;
     }
-    
+
     button:hover {
       background: #2980b9;
     }
-    
+
+    /* ============================================================
+       SOCIAL LINKS — Instagram · LinkedIn · GitHub
+       Using fa-brands which renders the solid filled brand icons.
+       fa-instagram / fa-linkedin-in / fa-github are the correct
+       Font Awesome 6 class names for these three platforms.
+    ============================================================ */
     .social-links {
       display: flex;
       justify-content: center;
       margin-top: 2rem;
       gap: 1rem;
     }
-    
+
     .social-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       background: rgba(52, 152, 219, 0.2);
       border: 1px solid #3498db;
       border-radius: 50%;
       color: #29DBD8;
-      font-size: 1.2rem;
-      transition: all 0.3s ease;
       text-decoration: none;
+      transition: all 0.3s ease;
     }
-    
+
+    /* Icon sized to fill the circle nicely */
+    .social-link i {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
     .social-link:hover {
       background: #3498db;
       color: #0a0a1a;
-      transform: translateY(-5px);
-      transform: translateY(-3px) scale(1.05);
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 6px 16px rgba(41, 216, 216, 0.4);
     }
 
-    .social-link i {
-      font-size: 1.5rem;
-    }
-    
-    .social-link:hover i {
-      transform: translateY(-5px);
-      transform: translateY(-3px) scale(1.05);
-    }
-    
-    .particles {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      z-index: 0;
-    }
-    
-    .particle {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      background-color: #ffffff;
-      border-radius: 100%;
-    }
-    
+    /* ============================================================
+       SUCCESS MESSAGE
+       Shown after someone submits their email
+    ============================================================ */
     .success-msg {
       color: #2ecc71;
       margin-top: 1rem;
       display: none;
     }
-    
+
+    /* ============================================================
+       DEVELOPMENT PROGRESS BAR
+       Animates from 0 → 75% on load (JS handles the count-up).
+       Gradient goes green → yellow — keeping it on-brand.
+    ============================================================ */
     .progress-bar {
       width: 100%;
       height: 10px;
@@ -231,66 +282,82 @@
       position: relative;
       overflow: hidden;
     }
-    
+
     .progress-fill {
       position: absolute;
       top: 0;
       left: 0;
       height: 100%;
       background: linear-gradient(90deg, #38B789, #E0F882);
-      width: 75%;
+      width: 0%;
       border-radius: 5px;
-      background-blend-mode: overlay;
     }
-    
+
     .progress-text {
       font-size: 0.8rem;
       color: #ffffffc3;
       margin-bottom: 0.5rem;
       text-align: center;
     }
-    
+
+    /* ============================================================
+       PULSE ANIMATION
+       Used on the h1 title and the success message
+    ============================================================ */
     @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 #ffffff83;
-      }
-      70% {
-        box-shadow: 0 0 0 10px #3498db00;
-      }
-      100% {
-        box-shadow: 0 0 0 0 #3498db00;
-      }
+      0%   { box-shadow: 0 0 0 0    #ffffff83; }
+      70%  { box-shadow: 0 0 0 10px #3498db00; }
+      100% { box-shadow: 0 0 0 0    #3498db00; }
     }
-    
+
     .pulse {
       animation: pulse 5s infinite;
     }
-    
+
+    /* ============================================================
+       RESPONSIVE — MOBILE
+       Stack countdown boxes and shrink the heading on small screens
+    ============================================================ */
     @media (max-width: 768px) {
       h1 {
         font-size: 1rem;
       }
-      
+
       .countdown {
         flex-wrap: wrap;
       }
     }
+
   </style>
 </head>
 <body>
-  <div class="particles" id="particles"></div>
-  
+
+  <!-- ============================================================
+       SPACE CANVAS BACKGROUND
+       My animated starfield — nebulae, drifting stars & shooting stars.
+       All animation is driven by the JS section at the bottom.
+  ============================================================ -->
+  <canvas id="spaceCanvas"></canvas>
+
+  <!-- ============================================================
+       MAIN BANNER CARD
+       Everything visitors see lives inside this container.
+  ============================================================ -->
   <div class="container">
     <div class="banner">
-      <h1 class="pulse">Brewing Something Beautiful...</h1>
-      <p class="subtitle">We're putting the final touches on a site filled with inspiring 
+
+      <!-- Page heading -->
+      <h1 class="pulse">Brewing Something Samazing!</h1>
+      <p class="subtitle">We're putting the final touches on a site filled with inspiring
         projects and creative solutions. Exciting design experiences are in the making.</p>
-      
+
+      <!-- Development progress — I'll update targetWidth in JS as I go -->
       <div class="progress-bar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
-      <div class="progress-text">Development Progress: <span id="progressPercentage">75%</span></div>
-      
+      <div class="progress-text">Development Progress: <span id="progressPercentage">0%</span></div>
+
+      <!-- Countdown — targeting my launch date: 13 April 2026 -->
       <div class="countdown" id="countdown">
         <div class="countdown-item">
           <span class="countdown-number" id="days">00</span>
@@ -309,7 +376,8 @@
           <span class="countdown-label">Seconds</span>
         </div>
       </div>
-      
+
+      <!-- Email sign-up -->
       <div class="form">
         <p>Be the first to know when we launch</p>
         <div class="input-group">
@@ -318,162 +386,350 @@
         </div>
         <p class="success-msg" id="successMsg">Thank you! We'll notify you when we launch.</p>
       </div>
-      
+
+      <!-- ============================================================
+           SOCIAL LINKS
+           fa-brands gives me the solid filled brand icon style.
+           Without fa-brands Font Awesome falls back to an outline
+           which is why they looked like empty circles before.
+      ============================================================ -->
       <div class="social-links">
-        <a href="https://www.instagram.com/bowhle/" class="social-link" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/samantha-m-b66b5153/" class="social-link" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/Bowhle" class="social-link" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/bowhle/" class="social-link" aria-label="Instagram" target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/samantha-m-b66b5153/" class="social-link" aria-label="LinkedIn" target="_blank">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/Bowhle" class="social-link" aria-label="GitHub" target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
       </div>
+
     </div>
-  </div>
+  </div><!-- end .container -->
+
 
   <script>
-    // Set the launch date to June 30th
-    const launchDate = new Date('June 30, 2025 00:00:00');
-    
-    // Countdown timer
+
+    /* ============================================================
+       LAUNCH DATE
+       My target go-live: 13 April 2026.
+       Change this one line if the date shifts.
+    ============================================================ */
+    const launchDate = new Date('April 13, 2026 00:00:00');
+
+
+    /* ============================================================
+       COUNTDOWN TIMER
+       Runs every second and updates the four time boxes.
+       When the date passes it replaces the boxes with "We're Live!"
+    ============================================================ */
     function updateCountdown() {
-      const now = new Date().getTime();
+      const now      = new Date().getTime();
       const distance = launchDate - now;
-      
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+      const days    = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours   = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-      
-      document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
-      document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+
+      document.getElementById('days').innerHTML    = days.toString().padStart(2, '0');
+      document.getElementById('hours').innerHTML   = hours.toString().padStart(2, '0');
       document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
       document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
-      
+
       if (distance < 0) {
         clearInterval(countdownInterval);
         document.getElementById('countdown').innerHTML = "<h2>We're Live!</h2>";
       }
     }
-    
-    // Update countdown every second
+
     updateCountdown();
     const countdownInterval = setInterval(updateCountdown, 1000);
-    
-    // Random floating particles background
-    function createParticles() {
-      const particlesContainer = document.getElementById('particles');
-      const numberOfParticles = 1000;
-      
-      for (let i = 0; i < numberOfParticles; i++) {
-        const particle = document.createElement('div');
-        particle.classList.add('particle');
-        
-        const size = Math.random() * 3 + 1;
-        const posX = Math.random() * 100;
-        const posY = Math.random() * 100;
-        const opacity = Math.random() * 0.5 + 0.3;
-        const animationDuration = Math.random() * 8 + 2;
-        const animationDelay = Math.random() * 0.5;
-        
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${posX}%`;
-        particle.style.top = `${posY}%`;
-        particle.style.opacity = opacity;
-        
-        // Add floating animation
-        particle.style.animation = `
-          moveParticle ${animationDuration}s infinite alternate ease-in-out ${animationDelay}s,
-          fadeInOut ${animationDuration / 2}s infinite alternate ease-in-out ${animationDelay}s
-        `;
-        
-        particlesContainer.appendChild(particle);
+
+
+    /* ============================================================
+       SPACE CANVAS — STARFIELD, NEBULAE & SHOOTING STARS
+       Drawn on the fixed <canvas> behind the banner. Three layers:
+         1. Nebula blobs  — slow drifting colour clouds
+         2. Star field    — stars drift outward from centre & twinkle
+         3. Shooting stars — spawn every few seconds with glowing tail
+    ============================================================ */
+    (function () {
+      const canvas = document.getElementById('spaceCanvas');
+      const ctx    = canvas.getContext('2d');
+      let W, H;
+
+      // Fit canvas to the full browser window
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
       }
-    }
-    
-    // Create keyframes for particles
-    const styleSheet = document.createElement('style');
-    styleSheet.textContent = `
-      @keyframes moveParticle {
-        0% { transform: translate(80, 80); }
-        100% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px); }
+      resize();
+      window.addEventListener('resize', resize);
+
+      /* -- Star field ------------------------------------------ */
+      const STAR_COUNT = 320;
+      const stars = [];
+
+      function createStar(fromCenter) {
+        const angle  = Math.random() * Math.PI * 2;
+        // Recycled stars start at radius 0 (centre); new ones scatter across the screen
+        const radius = fromCenter ? 0 : Math.random() * Math.max(window.innerWidth, window.innerHeight);
+        return {
+          x:             Math.cos(angle) * radius + window.innerWidth  / 2,
+          y:             Math.sin(angle) * radius + window.innerHeight / 2,
+          angle,
+          radius,
+          speed:         Math.random() * 0.15 + 0.03,   // outward drift speed
+          size:          Math.random() * 1.6  + 0.2,
+          twinkleSpeed:  Math.random() * 0.04 + 0.01,
+          twinkleOffset: Math.random() * Math.PI * 2,
+          // ~15% cyan-blue tint, ~7% warm gold, rest are plain white
+          hue:        Math.random() < 0.15 ? Math.random() * 40 + 180
+                    : Math.random() < 0.07 ? Math.random() * 30 + 30
+                    : 0,
+          saturation: Math.random() < 0.22 ? Math.floor(Math.random() * 60 + 30) : 0,
+        };
       }
-      
-      @keyframes fadeInOut {
-        0% { opacity: 5; }
-        100% { opacity: 50; }
+
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push(createStar(false));
       }
-    `;
-    document.head.appendChild(styleSheet);
-    
-    // Initialize particles
-    createParticles();
-    
-    // Form submission
-    document.getElementById('submit').addEventListener('click', function() {
-      const email = document.getElementById('email').value;
-      const successMsg = document.getElementById('successMsg');
-      
-      if (email && email.includes('@')) {
-        // In a real application, you would send this data to a server
-        console.log('Email submitted:', email);
-        
-        // Show success message
-        successMsg.style.display = 'block';
-        
-        // Clear the input
-        document.getElementById('email').value = '';
-        
-        // Animate the success message
-        successMsg.classList.add('pulse');
+
+      /* -- Shooting stars --------------------------------------- */
+      const shootingStars = [];
+
+      function spawnShootingStar() {
+        const angle = (Math.random() * 40 + 20) * Math.PI / 180; // 20–60° diagonal
+        const speed = Math.random() * 6 + 4;
+        shootingStars.push({
+          x:     Math.random() * W,
+          y:     Math.random() * H * 0.4,  // spawns in the top 40% of the screen
+          vx:    Math.cos(angle) * speed,
+          vy:    Math.sin(angle) * speed,
+          len:   Math.random() * 120 + 60,
+          alpha: 1,
+          fade:  Math.random() * 0.012 + 0.008,
+          size:  Math.random() * 1.2 + 0.4,
+        });
+      }
+
+      // Random interval between 2.5 s and 5 s between shooting stars
+      function scheduleShootingStar() {
         setTimeout(() => {
-          successMsg.classList.remove('pulse');
-        }, 2000);
+          spawnShootingStar();
+          scheduleShootingStar();
+        }, Math.random() * 2500 + 2500);
+      }
+      scheduleShootingStar();
+
+      /* -- Nebula colour clouds --------------------------------- */
+      // Soft radial gradients using my brand palette — give depth to the space feel
+      const nebulaColours = [
+        'rgba(41,216,216,',   // brand cyan
+        'rgba(52,152,219,',   // blue
+        'rgba(97,212,244,',   // light cyan
+        'rgba(230,241,76,',   // brand yellow-green
+        'rgba(56,183,137,',   // teal-green
+      ];
+
+      const nebulae = nebulaColours.map(colour => ({
+        x:          Math.random() * window.innerWidth,
+        y:          Math.random() * window.innerHeight,
+        r:          Math.random() * 280 + 120,
+        alpha:      Math.random() * 0.06 + 0.02,
+        colour,
+        dx:         (Math.random() - 0.5) * 0.12,
+        dy:         (Math.random() - 0.5) * 0.12,
+        pulse:      Math.random() * Math.PI * 2,
+        pulseSpeed: Math.random() * 0.005 + 0.002,
+      }));
+
+      /* -- Main draw loop --------------------------------------- */
+      let tick = 0;
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        tick++;
+
+        // Layer 1: Nebula blobs
+        nebulae.forEach(n => {
+          n.x     += n.dx;
+          n.y     += n.dy;
+          n.pulse += n.pulseSpeed;
+
+          // Wrap around screen edges so they never disappear
+          if (n.x < -n.r) n.x = W + n.r;
+          if (n.x > W + n.r) n.x = -n.r;
+          if (n.y < -n.r) n.y = H + n.r;
+          if (n.y > H + n.r) n.y = -n.r;
+
+          const pulsedAlpha = n.alpha + Math.sin(n.pulse) * 0.015;
+          const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+          g.addColorStop(0, n.colour + pulsedAlpha + ')');
+          g.addColorStop(1, n.colour + '0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Layer 2: Stars
+        stars.forEach(s => {
+          // Drift outward from the centre
+          s.radius += s.speed;
+          s.x = Math.cos(s.angle) * s.radius + W / 2;
+          s.y = Math.sin(s.angle) * s.radius + H / 2;
+
+          // When a star leaves the screen, recycle it back to the centre
+          if (s.x < -10 || s.x > W + 10 || s.y < -10 || s.y > H + 10) {
+            Object.assign(s, createStar(true));
+          }
+
+          // Twinkle by oscillating alpha over time
+          const twinkle = 0.5 + 0.5 * Math.sin(tick * s.twinkleSpeed + s.twinkleOffset);
+          const alpha   = 0.4 + twinkle * 0.6;
+          const colour  = s.saturation > 0
+            ? `hsla(${s.hue}, ${s.saturation}%, 95%, ${alpha})`
+            : `rgba(255,255,255,${alpha})`;
+
+          // Soft glow halo on the bigger stars
+          if (s.size > 1.2) {
+            const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size * 3);
+            glow.addColorStop(0, colour);
+            glow.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size * 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // The star dot itself
+          ctx.fillStyle = colour;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Layer 3: Shooting stars
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss    = shootingStars[i];
+          ss.x       += ss.vx;
+          ss.y       += ss.vy;
+          ss.alpha   -= ss.fade;
+
+          if (ss.alpha <= 0) { shootingStars.splice(i, 1); continue; }
+
+          // Gradient tail — transparent at the back, bright at the tip
+          const speed = Math.hypot(ss.vx, ss.vy);
+          const tailX = ss.x - (ss.vx / speed) * ss.len;
+          const tailY = ss.y - (ss.vy / speed) * ss.len;
+
+          const grad = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
+          grad.addColorStop(0,   `rgba(255,255,255,0)`);
+          grad.addColorStop(0.7, `rgba(180,240,255,${ss.alpha * 0.5})`);
+          grad.addColorStop(1,   `rgba(255,255,255,${ss.alpha})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth   = ss.size;
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(ss.x, ss.y);
+          ctx.stroke();
+
+          // Bright flare dot at the leading tip
+          ctx.fillStyle = `rgba(255,255,255,${ss.alpha})`;
+          ctx.beginPath();
+          ctx.arc(ss.x, ss.y, ss.size * 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+
+
+    /* ============================================================
+       EMAIL FORM SUBMISSION — mailto link
+       When someone clicks "Notify Me", their email client opens
+       with a pre-filled message addressed to me at bowhlem@gmail.com.
+       Their address goes in the body so I know who to follow up with.
+       No backend needed — simple and effective for now.
+    ============================================================ */
+    document.getElementById('submit').addEventListener('click', function () {
+      const email      = document.getElementById('email').value;
+      const successMsg = document.getElementById('successMsg');
+
+      if (email && email.includes('@')) {
+        // Build the mailto link — pre-fills subject and body with their email address
+        const subject = encodeURIComponent('Bowhle Launch Notification Request');
+        const body    = encodeURIComponent(
+          'Hi Bowhle!\n\nPlease add me to your launch notification list.\n\nMy email: ' + email
+        );
+        window.location.href = `mailto:bowhlem@gmail.com?subject=${subject}&body=${body}`;
+
+        // Show the success message below the form
+        successMsg.style.display = 'block';
+        document.getElementById('email').value = '';
+        successMsg.classList.add('pulse');
+        setTimeout(() => { successMsg.classList.remove('pulse'); }, 2000);
       } else {
         alert('Please enter a valid email address');
       }
     });
-    
-    // Interactive banner with mouse movement parallax effect
-    document.querySelector('.banner').addEventListener('mousemove', function(e) {
-      const banner = this;
-      const rect = banner.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const deltaX = (x - centerX) / 20;
-      const deltaY = (y - centerY) / 20;
-      
-      banner.style.transform = `perspective(1000px) rotateY(${-deltaX}deg) rotateX(${deltaY}deg)`;
-      
-      // Dynamic shadow effect
-      banner.style.boxShadow = `
-        ${-deltaX}px ${deltaY}px 20px rgba(52, 152, 219, 0.5),
-        0 0 30px rgba(52, 152, 219, 0.3)
-      `;
+
+
+    /* ============================================================
+       BANNER 3D PARALLAX — MOUSE MOVE TILT
+       Tilts the card toward the cursor position — that interactive
+       floating-card feel. Resets gently when the mouse leaves.
+    ============================================================ */
+    document.querySelector('.banner').addEventListener('mousemove', function (e) {
+      const rect   = this.getBoundingClientRect();
+      const deltaX = (e.clientX - rect.left  - rect.width  / 2) / 20;
+      const deltaY = (e.clientY - rect.top   - rect.height / 2) / 20;
+      this.style.transform = `perspective(1000px) rotateY(${-deltaX}deg) rotateX(${deltaY}deg)`;
+      this.style.boxShadow = `${-deltaX}px ${deltaY}px 20px rgba(52,152,219,0.5), 0 0 30px rgba(52,152,219,0.3)`;
     });
-    
-    // Reset transformation when mouse leaves
-    document.querySelector('.banner').addEventListener('mouseleave', function() {
+
+    document.querySelector('.banner').addEventListener('mouseleave', function () {
       this.style.transform = 'perspective(1000px) rotateX(5deg)';
       this.style.boxShadow = '0 0 20px rgba(52, 152, 219, 0.5)';
     });
-    
-    // Animate progress bar
-    const progressFill = document.getElementById('progressFill');
+
+
+    /* ============================================================
+       PROGRESS BAR — DATE DRIVEN
+       Automatically calculates how far I am between my start date
+       and my launch date. No manual updates needed — it fills itself
+       up a little more every single day until 13 April 2026.
+       Start date: 1 January 2025 (close enough!)
+       End date:   13 April 2026 (launch day)
+    ============================================================ */
+    const progressFill       = document.getElementById('progressFill');
     const progressPercentage = document.getElementById('progressPercentage');
+
+    const startDate  = new Date('January 1, 2025 00:00:00');
+    const totalSpan  = launchDate - startDate;           // total ms from start → launch
+    const elapsed    = Date.now() - startDate;           // ms since I started
+    const targetWidth = Math.min(Math.max(Math.floor((elapsed / totalSpan) * 100), 0), 100);
+    // Math.min caps it at 100%, Math.max keeps it from going negative
+
+    // Animate the fill counting up to the real calculated percentage
     let currentWidth = 0;
-    const targetWidth = 75;
-    
     const progressInterval = setInterval(() => {
       if (currentWidth >= targetWidth) {
         clearInterval(progressInterval);
       } else {
         currentWidth++;
-        progressFill.style.width = currentWidth + '%';
+        progressFill.style.width       = currentWidth + '%';
         progressPercentage.textContent = currentWidth + '%';
       }
     }, 20);
+
   </script>
 </body>
 </html>
